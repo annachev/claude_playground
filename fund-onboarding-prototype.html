@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bunch - Fund Onboarding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #FAFAFA;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid #E0E0E0;
+            padding: 32px 24px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1976D2;
+            margin-bottom: 48px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-item.active {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+
+        .nav-item.completed {
+            color: #4CAF50;
+        }
+
+        .nav-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #F5F5F5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .nav-item.active .nav-number {
+            background: #1976D2;
+            color: white;
+        }
+
+        .nav-item.completed .nav-number {
+            background: #4CAF50;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 0;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid #E0E0E0;
+            padding: 24px 48px;
+        }
+
+        .progress-bar-container {
+            margin-bottom: 16px;
+        }
+
+        .progress-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #F5F5F5;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1976D2 0%, #2196F3 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .content {
+            padding: 48px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 12px;
+        }
+
+        .subtext {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 32px;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border: 1px solid #E0E0E0;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 16px;
+        }
+
+        .card-content {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #1976D2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1565C0;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #666;
+            border: 2px solid #E0E0E0;
+        }
+
+        .btn-secondary:hover {
+            border-color: #1976D2;
+            color: #1976D2;
+        }
+
+        .btn-disabled {
+            background: #E0E0E0;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .btn-disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        /* Meeting Card */
+        .meeting-card {
+            background: #E3F2FD;
+            border: 2px solid #1976D2;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .meeting-time {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1976D2;
+            margin-bottom: 12px;
+        }
+
+        .meeting-agenda {
+            font-size: 14px;
+            color: #666;
+            margin-top: 16px;
+        }
+
+        .meeting-agenda ul {
+            margin-top: 8px;
+            margin-left: 20px;
+        }
+
+        /* Document Upload */
+        .document-section {
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .required-badge {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #F44336;
+            margin-left: 8px;
+        }
+
+        .optional-badge {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #FF9800;
+            margin-left: 8px;
+        }
+
+        .document-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .document-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: #F5F5F5;
+            border-radius: 8px;
+            border: 2px dashed #D0D0D0;
+        }
+
+        .upload-btn {
+            padding: 8px 20px;
+            background: #1976D2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-btn:hover {
+            background: #1565C0;
+        }
+
+        .status-panel {
+            background: #E3F2FD;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .status-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1976D2;
+        }
+
+        /* Investor Options */
+        .option-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .option-card {
+            background: white;
+            border: 2px solid #E0E0E0;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-card:hover {
+            border-color: #1976D2;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .option-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .option-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .option-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 24px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #1976D2;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .checkbox-group input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkbox-group label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Table */
+        .table {
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            background: #F5F5F5;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .table td {
+            padding: 16px;
+            border-top: 1px solid #E0E0E0;
+            font-size: 15px;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: #FFF3E0;
+            color: #F57C00;
+        }
+
+        .status-verified {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .table-btn {
+            padding: 6px 16px;
+            background: #1976D2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Summary Grid */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #E0E0E0;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .summary-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .summary-label {
+            color: #666;
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: #222;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: 700;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        .checklist {
+            background: #F5F5F5;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .checklist-item {
+            padding: 12px 0;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist-item.complete:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: 700;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        .checklist-item.warning:before {
+            content: "⚠";
+            color: #FF9800;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        /* Success Screen */
+        .success-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+        }
+
+        .success-header h1 {
+            color: #4CAF50;
+        }
+
+        .next-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .next-step-card {
+            background: white;
+            border: 1px solid #E0E0E0;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .next-step-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 12px;
+        }
+
+        .next-step-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .success-banner {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            text-align: center;
+            padding: 24px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px;
+            color: #999;
+            font-size: 16px;
+        }
+
+        .investor-count {
+            background: #E3F2FD;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .investor-count-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1976D2;
+        }
+
+        .investor-count-label {
+            font-size: 16px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .content {
+                padding: 24px;
+            }
+
+            .option-cards {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">bunch</div>
+            <nav>
+                <div class="nav-item completed" data-step="1">
+                    <div class="nav-number">1</div>
+                    <span>Welcome</span>
+                </div>
+                <div class="nav-item active" data-step="2">
+                    <div class="nav-number">2</div>
+                    <span>Documents</span>
+                </div>
+                <div class="nav-item" data-step="3">
+                    <div class="nav-number">3</div>
+                    <span>Investors</span>
+                </div>
+                <div class="nav-item" data-step="4">
+                    <div class="nav-number">4</div>
+                    <span>Compliance</span>
+                </div>
+                <div class="nav-item" data-step="5">
+                    <div class="nav-number">5</div>
+                    <span>Platform Setup</span>
+                </div>
+                <div class="nav-item" data-step="6">
+                    <div class="nav-number">6</div>
+                    <span>Review</span>
+                </div>
+                <div class="nav-item" data-step="7">
+                    <div class="nav-number">7</div>
+                    <span>Go Live</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- SCREEN 1: WELCOME -->
+            <div class="screen active" id="screen1">
+                <div class="header">
+                    <div class="progress-bar-container">
+                        <div class="progress-label">Step 1 of 7</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    <h1>Let's get your €50M fund set up</h1>
+                    <p class="subtext">Your dedicated onboarding manager: Sarah Schmidt</p>
+
+                    <div class="meeting-card">
+                        <div class="card-title">Kickoff Meeting Scheduled</div>
+                        <div class="meeting-time">October 28, 2025 at 10:00 CET</div>
+                        <button class="btn btn-secondary">Add to Calendar</button>
+                        <div class="meeting-agenda">
+                            <strong>Agenda:</strong>
+                            <ul>
+                                <li>Fund structure review</li>
+                                <li>Timeline overview</li>
+                                <li>Document checklist</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-disabled">Join Meeting</button>
+                        <button class="btn btn-primary" onclick="goToScreen(2)">Continue to Document Upload</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCREEN 2: DOCUMENT UPLOAD -->
+            <div class="screen" id="screen2">
+                <div class="header">
+                    <div class="progress-bar-container">
+                        <div class="progress-label">Step 2 of 7</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    <h1>Upload Fund Documents</h1>
+
+                    <div class="status-panel">
+                        <div class="status-text">3 of 5 required documents uploaded</div>
+                    </div>
+
+                    <div class="document-section">
+                        <div class="section-header">
+                            <div class="section-title">Fund Formation</div>
+                            <span class="required-badge"></span>
+                        </div>
+                        <div class="document-list">
+                            <div class="document-item">
+                                <span>Private Placement Memorandum (PPM)</span>
+                                <button class="upload-btn">Upload</button>
+                            </div>
+                            <div class="document-item">
+                                <span>Limited Partnership Agreement (LPA)</span>
+                                <button class="upload-btn">Upload</button>
+                            </div>
+                            <div class="document-item">
+                                <span>Articles of Incorporation</span>
+                                <button class="upload-btn">Upload</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="document-section">
+                        <div class="section-header">
+                            <div class="section-title">Regulatory</div>
+                            <span class="required-badge"></span>
+                        </div>
+                        <div class="document-list">
+                            <div class="document-item">
+                                <span>BaFin Registration Confirmation</span>
+                                <button class="upload-btn">Upload</button>
+                            </div>
+                            <div class="document-item">
+                                <span>AIFMD Compliance Documentation</span>
+                                <button class="upload-btn">Upload</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="document-section">
+                        <div class="section-header">
+                            <div class="section-title">Service Providers</div>
+                            <span class="optional-badge"></span>
+                        </div>
+                        <div class="document-list">
+                            <div class="document-item">
+                                <span>Depositary Agreement</span>
+                                <button class="upload-btn">Upload</button>
+                            </div>
+                            <div class="document-item">
+                                <span>Auditor Engagement Letter</span>
+                                <button class="upload-btn">Upload</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary">Save Progress</button>
+                        <button class="btn btn-primary" onclick="goToScreen(3)">Continue to Investor Setup</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCREEN 3: INVESTOR DATA INPUT -->
+            <div class="screen" id="screen3">
+                <div class="header">
+                    <div class="progress-bar-container">
+                        <div class="progress-label">Step 3 of 7</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    <h1>Add Your Limited Partners</h1>
+
+                    <div class="option-cards">
+                        <div class="option-card">
+                            <div class="option-icon">📊</div>
+                            <div class="option-title">Upload Spreadsheet</div>
+                            <div class="option-description">Use our template to bulk upload investors</div>
+                            <button class="btn btn-secondary" style="margin-right: 8px;">Download Template</button>
+                            <button class="btn btn-primary">Upload File</button>
+                        </div>
+
+                        <div class="option-card">
+                            <div class="option-icon">➕</div>
+                            <div class="option-title">Manual Entry</div>
+                            <div class="option-description">Add investors one by one</div>
+                            <button class="btn btn-secondary" style="margin-right: 8px;">Add Individual</button>
+                            <button class="btn btn-primary" onclick="openModal()">Add Entity</button>
+                        </div>
+                    </div>
+
+                    <div class="investor-count">
+                        <div class="investor-count-number" id="investorCount">0</div>
+                        <div class="investor-count-label">investors added</div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="goToScreen(5)">Continue to KYC Setup</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCREEN 5: KYC/AML SETUP -->
+            <div class="screen" id="screen5">
+                <div class="header">
+                    <div class="progress-bar-container">
+                        <div class="progress-label">Step 4 of 7</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    <h1>Compliance & Verification</h1>
+
+                    <div class="status-panel">
+                        <div class="status-text">KYC Progress: 1 of 3 completed</div>
+                    </div>
+
+                    <div class="table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Investor Name</th>
+                                    <th>Type</th>
+                                    <th>Commitment</th>
+                                    <th>KYC Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Berlin Ventures GmbH</td>
+                                    <td>Entity</td>
+                                    <td>€2.5M</td>
+                                    <td><span class="status-badge status-pending">Documents Pending</span></td>
+                                    <td><button class="table-btn">Request Documents</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Thomas Schmidt</td>
+                                    <td>Individual</td>
+                                    <td>€500K</td>
+                                    <td><span class="status-badge status-pending">Video ID Pending</span></td>
+                                    <td><button class="table-btn">Send Link</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Innovation Fund LP</td>
+                                    <td>Entity</td>
+                                    <td>€3M</td>
+                                    <td><span class="status-badge status-verified">Verified</span></td>
+                                    <td><button class="table-btn">View Details</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <strong>ℹ️ Info:</strong> bunch will coordinate video identification for German investors per GwG requirements
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="goToScreen(6)">Continue to Platform Configuration</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCREEN 6: PLATFORM REVIEW -->
+            <div class="screen" id="screen6">
+                <div class="header">
+                    <div class="progress-bar-container">
+                        <div class="progress-label">Step 6 of 7</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    <h1>Review Your Fund Setup</h1>
+
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <h3>FUND DETAILS</h3>
+                            <div class="summary-item">
+                                <span class="summary-label">Name:</span>
+                                <span class="summary-value">Berlin Early Stage Fund I</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Size:</span>
+                                <span class="summary-value">€50M</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Vintage:</span>
+                                <span class="summary-value">2025</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Structure:</span>
+                                <span class="summary-value">Small AIF-KVG</span>
+                            </div>
+                            <button class="btn btn-secondary" style="margin-top: 16px;">Edit</button>
+                        </div>
+
+                        <div class="summary-card">
+                            <h3>INVESTORS</h3>
+                            <div class="summary-item">
+                                <span class="summary-label">Total LPs:</span>
+                                <span class="summary-value">28</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Total Commitments:</span>
+                                <span class="summary-value">€50M</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">KYC Complete:</span>
+                                <span class="summary-value">26 of 28</span>
+                            </div>
+                            <button class="btn btn-secondary" style="margin-top: 16px;">View Details</button>
+                        </div>
+
+                        <div class="summary-card">
+                            <h3>PLATFORM FEATURES</h3>
+                            <ul class="feature-list">
+                                <li>Fund Accounting: Configured</li>
+                                <li>Investor Portal: Ready</li>
+                                <li>Capital Call Automation: Active</li>
+                                <li>Reporting Templates: Set up</li>
+                            </ul>
+                            <button class="btn btn-secondary" style="margin-top: 16px;">Preview Portal</button>
+                        </div>
+                    </div>
+
+                    <div class="checklist">
+                        <div class="checklist-item complete">All required documents uploaded</div>
+                        <div class="checklist-item complete">BaFin registration confirmed</div>
+                        <div class="checklist-item complete">Banking connections established</div>
+                        <div class="checklist-item complete">Depositary linked</div>
+                        <div class="checklist-item warning">2 investors pending KYC completion</div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary">Schedule Go-Live Call</button>
+                        <button class="btn btn-primary" onclick="goToScreen(7)">Approve & Go Live</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCREEN 7: SUCCESS -->
+            <div class="screen" id="screen7">
+                <div class="header">
+                    <div class="progress-bar-container">
+                        <div class="progress-label">Completed!</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    <div class="success-header">
+                        <div class="success-icon">🎉</div>
+                        <h1>Your fund is live on bunch</h1>
+                        <p class="subtext">Congratulations! You're ready to start managing your fund.</p>
+                    </div>
+
+                    <div class="next-steps-grid">
+                        <div class="next-step-card">
+                            <h3>First Capital Call</h3>
+                            <p>Ready to send your first capital call?</p>
+                            <button class="btn btn-primary">Create Capital Call</button>
+                        </div>
+
+                        <div class="next-step-card">
+                            <h3>Investor Portal</h3>
+                            <p>Your investors can now access their portal</p>
+                            <button class="btn btn-primary">Preview Portal</button>
+                        </div>
+
+                        <div class="next-step-card">
+                            <h3>Support</h3>
+                            <p><strong>Sarah Schmidt</strong><br>Onboarding Manager<br>schedule@bunch.capital</p>
+                            <button class="btn btn-primary">Book Follow-up Call</button>
+                        </div>
+                    </div>
+
+                    <div class="success-banner">
+                        Onboarding completed in 6 weeks - 25% faster than industry average
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: Add Investor -->
+    <div class="modal-overlay" id="investorModal">
+        <div class="modal">
+            <div class="modal-header">Add Entity Investor</div>
+
+            <form id="investorForm">
+                <div class="form-group">
+                    <label class="form-label">Legal Entity Name</label>
+                    <input type="text" class="form-input" value="Berlin Ventures GmbH">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Entity Type</label>
+                    <select class="form-input">
+                        <option>GmbH</option>
+                        <option>AG</option>
+                        <option>KG</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Country</label>
+                    <select class="form-input">
+                        <option>Germany</option>
+                        <option>Austria</option>
+                        <option>Switzerland</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Commitment Amount</label>
+                    <input type="text" class="form-input" value="€2,500,000">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contact Name</label>
+                    <input type="text" class="form-input" value="Michael Weber">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contact Email</label>
+                    <input type="email" class="form-input" value="m.weber@berlinventures.de">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">IBAN</label>
+                    <input type="text" class="form-input" value="DE89370400440532013000">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="uboCheck">
+                    <label for="uboCheck">This entity requires UBO disclosure (>25% ownership)</label>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="button" class="btn btn-secondary">Save & Add Another</button>
+                    <button type="button" class="btn btn-primary" onclick="saveInvestor()">Save & Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentScreen = 1;
+        let investorCount = 0;
+
+        function goToScreen(screenNumber) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+
+            // Show selected screen
+            document.getElementById('screen' + screenNumber).classList.add('active');
+
+            // Update sidebar navigation
+            document.querySelectorAll('.nav-item').forEach((item, index) => {
+                item.classList.remove('active');
+                if (index + 1 < screenNumber) {
+                    item.classList.add('completed');
+                } else if (index + 1 === screenNumber) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('completed');
+                }
+            });
+
+            currentScreen = screenNumber;
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function openModal() {
+            document.getElementById('investorModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('investorModal').classList.remove('active');
+        }
+
+        function saveInvestor() {
+            investorCount++;
+            document.getElementById('investorCount').textContent = investorCount;
+            closeModal();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('investorModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Prevent form submission
+        document.getElementById('investorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
